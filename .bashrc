@@ -116,13 +116,8 @@ if ! shopt -oq posix; then
   fi
 fi
 
-export EDITOR="nvim"
-
-export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
-
 eval "$(starship init bash)"
 eval "$(fzf --bash)"
-eval "$(zoxide init bash)"
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 
 alias ls='eza --icons --group-directories-first'

@@ -1,6 +1,0 @@
-# Ghostty config — see `ghostty +show-config --default --docs`
-
-theme = Gruvbox Dark
-
-font-family = JetBrainsMono Nerd Font
-font-size = 11
