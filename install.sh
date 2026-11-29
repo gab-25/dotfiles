@@ -109,6 +109,19 @@ EOF
   success "vscode installed"
 fi
 
+# --- UbuntuMono Nerd Font ---
+if fc-list 2>/dev/null | grep -qi "UbuntuMono Nerd Font"; then
+  skip "UbuntuMono Nerd Font already installed"
+else
+  info "Installing UbuntuMono Nerd Font..."
+  mkdir -p "$HOME/.local/share/fonts/UbuntuMono"
+  curl -fsSL -o "$TMPDIR_DL/UbuntuMono.zip" \
+    https://github.com/ryanoasis/nerd-fonts/releases/latest/download/UbuntuMono.zip
+  unzip -oq "$TMPDIR_DL/UbuntuMono.zip" '*.ttf' -d "$HOME/.local/share/fonts/UbuntuMono"
+  fc-cache -f >/dev/null
+  success "UbuntuMono Nerd Font installed"
+fi
+
 # --- Python (uv) ---
 if command -v uv &>/dev/null; then
   skip "uv already installed"
