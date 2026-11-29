@@ -1,11 +1,31 @@
 # dotfiles
 
-My personal dotfiles
+My personal dotfiles, for [Bluefin](https://projectbluefin.io/) (Fedora Atomic).
 
 ## install
 
 ```bash
 ./install.sh
+```
+
+The system image is read-only, so `install.sh` only installs things in
+`$HOME`: CLI tools from Homebrew (listed in `brew-packages.txt`), fonts,
+uv, rustup, nvm, Claude Code and opencode. GUI apps come from Flatpak.
+
+## developer mode (docker, vscode)
+
+Docker and VS Code ship with the developer image (bluefin-dx). Switch to
+it once, then reboot:
+
+```bash
+ujust devmode
+```
+
+After the reboot, add your user to the `docker` group, then log out and
+back in:
+
+```bash
+ujust dx-group
 ```
 
 ## copy dotfiles
@@ -23,8 +43,8 @@ Then restart your shell or run `source ~/.bashrc`.
 
 ## tailscale
 
-`install.sh` installs Tailscale but does not log in. Connect the machine
-to the tailnet with:
+Tailscale ships with the Bluefin image. Connect the machine to the
+tailnet with:
 
 ```bash
 sudo tailscale up
@@ -44,23 +64,12 @@ Then review with `git diff` and commit the changes.
 
 ## update
 
-Update the installed packages:
+Bluefin updates the system image, Flatpak apps and Homebrew packages on
+its own. To update everything right away:
 
 ```bash
-./update.sh               # update apt, homebrew and flatpak
-./update.sh --apt --brew  # only the package managers listed
-./update.sh --no-cleanup  # skip the cleanup steps
+ujust update
 ```
-
-Package managers that are not installed are skipped. Unless
-`--no-cleanup` is passed, the script also runs `apt-get autoremove`,
-`brew cleanup` and `flatpak uninstall --unused`.
-
-apt and flatpak need root, so the sudo password is asked once at the
-start and the credentials are kept alive for the rest of the run (with
-`--brew` alone it is never asked). Homebrew runs last on purpose: every
-`brew` command resets the sudo timestamp, which would make the steps
-after it ask for the password again.
 
 ## backup
 

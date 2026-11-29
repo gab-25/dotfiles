@@ -1,3 +1,15 @@
+btop
+eza
+fastfetch
+fd
+ffmpeg
+fzf
+gcc
+jq
+rclone
+restic
+ripgrep
+starship
 age
 gh
 helm

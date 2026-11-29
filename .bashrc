@@ -1,6 +1,9 @@
 # ~/.bashrc: executed by bash(1) for non-login shells.
-# see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
-# for examples
+
+# Source global definitions (Fedora/Bluefin system settings)
+if [ -f /etc/bashrc ]; then
+    . /etc/bashrc
+fi
 
 # If not running interactively, don't do anything
 case $- in
@@ -116,9 +119,9 @@ if ! shopt -oq posix; then
   fi
 fi
 
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 eval "$(starship init bash)"
 eval "$(fzf --bash)"
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
 
 alias ls='eza --icons --group-directories-first'
 alias ll='eza -l --icons --group-directories-first'

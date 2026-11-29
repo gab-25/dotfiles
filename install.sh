@@ -1,33 +1,22 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Set up a fresh Bluefin (Fedora Atomic) machine.
+#
+# The system image is read-only: system packages come with the image, CLI
+# tools come from Homebrew, GUI apps from Flatpak. Docker and VS Code come
+# with the developer image (bluefin-dx), see the README.
+
 info() { echo "[INFO] $*"; }
 success() { echo "[OK]   $*"; }
 skip() { echo "[SKIP] $*"; }
+warn() { echo "[WARN] $*"; }
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TMPDIR_DL="$(mktemp -d)"
 trap 'rm -rf "$TMPDIR_DL"' EXIT
 
-# --- Packages ---
-info "Installing apt packages..."
-sudo apt-get update
-while read -r pkg; do
-  # skip blank lines and comments
-  [ -z "$pkg" ] && continue
-  case "$pkg" in \#*) continue ;; esac
-
-  if dpkg -s "$pkg" &>/dev/null; then
-    skip "$pkg already installed"
-  else
-    info "Installing $pkg..."
-    sudo apt-get install -y "$pkg"
-    success "$pkg installed"
-  fi
-done <"$SCRIPT_DIR/apt-packages.txt"
-success "apt packages installed"
-
-# --- Homebrew ---
+# --- Homebrew (preinstalled on Bluefin) ---
 BREW_BIN="/home/linuxbrew/.linuxbrew/bin/brew"
 if command -v brew &>/dev/null || [ -x "$BREW_BIN" ]; then
   skip "homebrew already installed"
@@ -55,59 +44,11 @@ while read -r pkg; do
 done <"$SCRIPT_DIR/brew-packages.txt"
 success "homebrew packages installed"
 
-# --- Flatpak ---
-if command -v flatpak &>/dev/null; then
-  skip "flatpak already installed"
-else
-  info "Installing flatpak..."
-  sudo apt-get install -y flatpak
-  success "flatpak installed"
-fi
-info "Adding flathub remote..."
-sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-success "flatpak ready"
-
-# --- Docker ---
-if command -v docker &>/dev/null; then
-  skip "docker already installed"
-else
-  info "Installing docker..."
-  curl -fsSL https://get.docker.com | sh
-  sudo usermod -aG docker "$USER"
-  sudo systemctl enable --now docker
-  success "docker installed and enabled (re-login or run 'newgrp docker' to apply group)"
-fi
-
-# --- Tailscale (official script adds the apt repo, so update.sh upgrades it) ---
-if command -v tailscale &>/dev/null; then
-  skip "tailscale already installed"
-else
-  info "Installing tailscale..."
-  curl -fsSL https://tailscale.com/install.sh | sh
-  success "tailscale installed (run 'sudo tailscale up' to log in)"
-fi
-
-# --- Visual Studio Code (Microsoft apt repo, so update.sh upgrades it) ---
-if command -v code &>/dev/null; then
-  skip "vscode already installed"
-else
-  info "Installing vscode..."
-  sudo install -d -m 0755 /etc/apt/keyrings
-  curl -fsSL https://packages.microsoft.com/keys/microsoft.asc |
-    gpg --dearmor >"$TMPDIR_DL/microsoft.gpg"
-  sudo install -m 0644 "$TMPDIR_DL/microsoft.gpg" /etc/apt/keyrings/packages.microsoft.gpg
-  sudo tee /etc/apt/sources.list.d/vscode.sources >/dev/null <<'EOF'
-Types: deb
-URIs: https://packages.microsoft.com/repos/code
-Suites: stable
-Components: main
-Architectures: amd64,arm64,armhf
-Signed-By: /etc/apt/keyrings/packages.microsoft.gpg
-EOF
-  sudo apt-get update
-  sudo apt-get install -y code
-  success "vscode installed"
-fi
+# --- Tools that come with the Bluefin images ---
+# Nothing to install here: just point out what is missing.
+command -v tailscale &>/dev/null || warn "tailscale not found (it should ship with the Bluefin image)"
+command -v docker &>/dev/null || warn "docker not found: switch to developer mode with 'ujust devmode' (see the README)"
+command -v code &>/dev/null || warn "vscode not found: switch to developer mode with 'ujust devmode' (see the README)"
 
 # --- UbuntuMono Nerd Font ---
 if fc-list 2>/dev/null | grep -qi "UbuntuMono Nerd Font"; then
