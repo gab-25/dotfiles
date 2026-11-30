@@ -10,22 +10,11 @@ set -euo pipefail
 info() { echo "[INFO] $*"; }
 success() { echo "[OK]   $*"; }
 skip() { echo "[SKIP] $*"; }
-warn() { echo "[WARN] $*"; }
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TMPDIR_DL="$(mktemp -d)"
-trap 'rm -rf "$TMPDIR_DL"' EXIT
 
 # --- Homebrew (preinstalled on Bluefin) ---
-BREW_BIN="/home/linuxbrew/.linuxbrew/bin/brew"
-if command -v brew &>/dev/null || [ -x "$BREW_BIN" ]; then
-  skip "homebrew already installed"
-else
-  info "Installing homebrew..."
-  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-  success "homebrew installed"
-fi
-[ -x "$BREW_BIN" ] && eval "$("$BREW_BIN" shellenv)"
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
 # --- Homebrew packages ---
 info "Installing homebrew packages..."
@@ -43,25 +32,6 @@ while read -r pkg; do
   fi
 done <"$SCRIPT_DIR/brew-packages.txt"
 success "homebrew packages installed"
-
-# --- Tools that come with the Bluefin images ---
-# Nothing to install here: just point out what is missing.
-command -v tailscale &>/dev/null || warn "tailscale not found (it should ship with the Bluefin image)"
-command -v docker &>/dev/null || warn "docker not found: switch to developer mode with 'ujust devmode' (see the README)"
-command -v code &>/dev/null || warn "vscode not found: switch to developer mode with 'ujust devmode' (see the README)"
-
-# --- UbuntuMono Nerd Font ---
-if fc-list 2>/dev/null | grep -qi "UbuntuMono Nerd Font"; then
-  skip "UbuntuMono Nerd Font already installed"
-else
-  info "Installing UbuntuMono Nerd Font..."
-  mkdir -p "$HOME/.local/share/fonts/UbuntuMono"
-  curl -fsSL -o "$TMPDIR_DL/UbuntuMono.zip" \
-    https://github.com/ryanoasis/nerd-fonts/releases/latest/download/UbuntuMono.zip
-  unzip -oq "$TMPDIR_DL/UbuntuMono.zip" '*.ttf' -d "$HOME/.local/share/fonts/UbuntuMono"
-  fc-cache -f >/dev/null
-  success "UbuntuMono Nerd Font installed"
-fi
 
 # --- Python (uv) ---
 if command -v uv &>/dev/null; then

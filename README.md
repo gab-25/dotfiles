@@ -9,7 +9,7 @@ My personal dotfiles, for [Bluefin](https://projectbluefin.io/) (Fedora Atomic).
 ```
 
 The system image is read-only, so `install.sh` only installs things in
-`$HOME`: CLI tools from Homebrew (listed in `brew-packages.txt`), fonts,
+`$HOME`: CLI tools from Homebrew (listed in `brew-packages.txt`),
 uv, rustup, nvm, Claude Code and opencode. GUI apps come from Flatpak.
 
 ## developer mode (docker, vscode)
