@@ -18,6 +18,9 @@ eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
 # --- Homebrew packages ---
 info "Installing homebrew packages..."
+# keep brew itself in sync with the formula API, otherwise newer formulae may
+# use install steps an old brew doesn't understand
+brew update
 while read -r pkg; do
   # skip blank lines and comments
   [ -z "$pkg" ] && continue
