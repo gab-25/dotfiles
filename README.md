@@ -50,6 +50,17 @@ tailnet with:
 sudo tailscale up
 ```
 
+To manage Tailscale from the system tray, allow your user to control it
+without `sudo`, then install the tray app as a systemd user service that
+starts at login:
+
+```bash
+sudo tailscale set --operator="$USER"
+tailscale configure systray --enable-startup=systemd
+systemctl --user daemon-reload
+systemctl --user enable --now tailscale-systray
+```
+
 ## save dotfiles
 
 Copy the dotfiles currently in use back into this repo, ready to commit
