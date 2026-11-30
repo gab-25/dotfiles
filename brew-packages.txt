@@ -1,12 +1,13 @@
+age
 btop
+claude-code
 eza
 fd
-ripgrep
-age
 gh
+glab
 helm
 k9s
 kubernetes-cli
-sops
-claude-code
 opencode
+ripgrep
+sops
