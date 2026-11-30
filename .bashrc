@@ -24,11 +24,6 @@ if [ -d ~/.bashrc.d ]; then
 fi
 unset rc
 
-# --- Homebrew (Bluefin sets it up in /etc/profile.d, this is a fallback) ---
-if ! command -v brew &>/dev/null && [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
-    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
-fi
-
 # --- Rust ---
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
@@ -36,9 +31,6 @@ fi
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
-
-# --- opencode ---
-[ -d "$HOME/.opencode/bin" ] && PATH="$HOME/.opencode/bin:$PATH"
 
 # --- Interactive shell only ---
 [[ $- == *i* ]] || return

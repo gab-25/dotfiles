@@ -72,24 +72,6 @@ else
   success "latest Node.js installed"
 fi
 
-# --- Claude Code ---
-if command -v claude &>/dev/null; then
-  skip "claude already installed"
-else
-  info "Installing Claude Code..."
-  curl -fsSL https://claude.ai/install.sh | bash
-  success "Claude Code installed"
-fi
-
-# --- Open Code ---
-if command -v opencode &>/dev/null; then
-  skip "opencode already installed"
-else
-  info "Installing opencode..."
-  curl -fsSL https://opencode.ai/install | bash
-  success "opencode installed"
-fi
-
 echo ""
 
 success "All done! See the README to link the dotfiles, then restart your shell."
