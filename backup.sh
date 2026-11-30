@@ -34,6 +34,7 @@ fi
 
 EXCLUDES=(
   --exclude "$RESTIC_REPOSITORY"
+  --exclude "$HOME/restic-repo"
   --exclude "$HOME/.cache"
   --exclude "$HOME/backups"
   --exclude "$HOME/.local/share/Trash"
