@@ -6,7 +6,6 @@ fd
 gh
 glab
 helm
-k9s
 kubernetes-cli
 opencode
 ripgrep
